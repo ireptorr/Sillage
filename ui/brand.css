@@ -1,0 +1,125 @@
+/* Sillage : identité commune (fenêtre + réglages).
+   Papier kraft, encre, orange signal. Titres en Bricolage Grotesque (OFL), texte en police système. */
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+:root {
+  --paper: #F4EFE5;
+  --card: #FFFCF6;
+  --sunk: #ECE5D8;
+  --ink: #1A1814;
+  --ink-2: #4A453C;
+  --muted: #7A7264;
+  --faint: #A79F90;
+  --line: #E2DACB;
+  --line-2: #D3C9B6;
+  --signal: #E8602C;
+  --signal-ink: #FFF6EA;
+  --signal-soft: #FBE3D6;
+  --route: #E8602C;
+  --relay: #B7790F;
+  --relay-soft: #F6E8C8;
+  --ok: #2E7A4C;
+  --ok-soft: #DDEEDF;
+  --bad: #B42318;
+  --bad-soft: #F8DEDA;
+  --neutral-soft: #ECE5D8;
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --shadow: 0 1px 0 rgba(26,24,20,.04), 0 1px 2px rgba(26,24,20,.06);
+  --shadow-up: 0 1px 0 rgba(26,24,20,.04), 0 6px 18px -6px rgba(26,24,20,.18);
+  --display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14120F;
+    --card: #1D1A16;
+    --sunk: #26221C;
+    --ink: #F3EDE1;
+    --ink-2: #D6CEBF;
+    --muted: #A2998A;
+    --faint: #756D60;
+    --line: #2C2822;
+    --line-2: #3A352D;
+    --signal: #F0743F;
+    --signal-ink: #1A1814;
+    --signal-soft: #3A2419;
+    --route: #F0743F;
+    --relay: #E0A84A;
+    --relay-soft: #3A2F18;
+    --ok: #6CC38E;
+    --ok-soft: #1B3224;
+    --bad: #F08A7E;
+    --bad-soft: #3A1E1A;
+    --neutral-soft: #2A261F;
+    --shadow: 0 1px 0 rgba(0,0,0,.3);
+    --shadow-up: 0 8px 24px -8px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+a { color: inherit; }
+
+.wordmark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 20px/1 var(--display); letter-spacing: -0.03em;
+}
+.wordmark svg { width: 26px; height: 26px; flex: none; }
+
+input, select {
+  height: 36px; padding: 0 12px; min-width: 0;
+  border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  background: var(--card);
+  transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: var(--faint); }
+input:focus, select:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+
+.btn {
+  height: 34px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--card);
+  font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.btn:hover { background: var(--sunk); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--ink-2); }
+.btn.signal { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.btn.signal:hover { filter: brightness(1.05); }
+.btn.danger { color: var(--bad); }
+.btn.ghost { border-color: transparent; background: none; }
+.btn.ghost:hover { background: var(--sunk); }
+.btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 650; white-space: nowrap;
+  background: var(--neutral-soft); color: var(--ink-2);
+}
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .9; }
+.tone-route .chip { background: var(--signal-soft); color: var(--route); }
+.tone-relay .chip { background: var(--relay-soft); color: var(--relay); }
+.tone-ok .chip { background: var(--ok-soft); color: var(--ok); }
+.tone-bad .chip { background: var(--bad-soft); color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
