@@ -1,0 +1,45 @@
+name: Release
+
+# On every change to the extension on main, build sillage.zip and publish it on the
+# release of the current version (v<version> from manifest.json): the zip is replaced
+# in place, and a new release is only created when the version changes.
+# Release notes come from .github/release-notes/v<version>.md when that file exists.
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json, background.js, 'src/**', 'popup/**', 'options/**', 'icons/**', 'ui/**', 'fonts/**', '_locales/**', scripts/build.mjs, .github/workflows/release.yml, '.github/release-notes/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build
+        run: node scripts/build.mjs
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          TAG="v$VERSION"
+          NOTES=".github/release-notes/$TAG.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Same version: move its tag to this commit so "Source code" matches the zip.
+            git tag -f "$TAG" && git push -f origin "refs/tags/$TAG"
+            gh release upload "$TAG" dist/sillage.zip --clobber
+            if [ -f "$NOTES" ]; then gh release edit "$TAG" --notes-file "$NOTES"; fi
+          elif [ -f "$NOTES" ]; then
+            gh release create "$TAG" dist/sillage.zip --title "Sillage $VERSION" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" dist/sillage.zip --title "Sillage $VERSION" --generate-notes
+          fi

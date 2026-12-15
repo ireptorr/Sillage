@@ -1,0 +1,116 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Sillage",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "description": "__MSG_extDesc__",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwHB2LvjDuSHA1912wTDUClpGSaU6cQupPazZ26EDBkLyEgohWcSWGNFb0wE+yJBLUxt7c+pXAvYbibSR3zqmLoNIh5MHwawhCOl0JtVCYkXKzI3y0ZFgGWGPdhzqflocNeG0hS2/P1PV+FX+HgBLiv5Qf19B/byV0l3NfVFE67/l2p+SB3gJVbkwgM4j5zx5p70VLT2ncan+uPyFu4t+TQXzhya2KGuYPzcFKRhR93NRKcrbJ5PBfRXNgeH5QFTRbam31uFrUfXWrMzBcNg6R+i7me5868MqMzPEbIST4bdn8PDaTbUg89vBO/MfhGnRq0kcUzbt1vnJgToDgQy71wIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Sillage",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "src/api.js",
+      "src/i18n.js",
+      "src/translate.js",
+      "src/carriers.js",
+      "src/codes.js",
+      "src/store.js",
+      "src/forwarders.js",
+      "src/gmail.js",
+      "src/gmail-session.js",
+      "src/providers.js",
+      "src/tracker.js",
+      "src/notify.js",
+      "src/sync.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "identity",
+    "activeTab",
+    "scripting",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://gmail.googleapis.com/*",
+    "https://www.laposte.fr/*",
+    "https://*.gls-group.com/*",
+    "https://*.gls-group.eu/*",
+    "https://www.dhl.de/*",
+    "https://www.mondialrelay.fr/*",
+    "https://www.colisprive.com/*",
+    "https://relaiscolis.com/*",
+    "https://global.cainiao.com/*",
+    "https://api.17track.net/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://client.colisexpat.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "colis-tracker@extension.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "src/gmail-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "src/content-gmail.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://globale.cyrusfields.eu/tracking/*",
+        "https://www.mondialrelay.fr/suivi-de-colis*",
+        "https://www.chronopost.fr/tracking-no-cms/*",
+        "https://www.laposte.fr/outils/suivre-vos-envois*"
+      ],
+      "js": [
+        "src/content-tracking.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Sillage</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <span class="wordmark">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--signal)"/><path d="M14 47h21a7.5 7.5 0 0 0 0-15h-6a7.5 7.5 0 0 1 0-15h13" fill="none" stroke="var(--signal-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="17" r="6" fill="var(--ink)"/></svg>
+        sillage
+      </span>
+      <div class="actions">
+        <button class="icon" id="btn-add" title="Ajouter un numéro" aria-label="Ajouter un numéro" data-i18n-attr="title:add_title;aria-label:add_title" aria-expanded="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+        </button>
+        <button class="icon" id="btn-scan" title="Chercher des numéros de suivi dans l’onglet actif" aria-label="Analyser la page" data-i18n-attr="title:scan_title;aria-label:scan_label">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V3a1 1 0 0 1 1-1h2M11 2h2a1 1 0 0 1 1 1v2M14 11v2a1 1 0 0 1-1 1h-2M5 14H3a1 1 0 0 1-1-1v-2M4.5 8h7"/></svg>
+        </button>
+        <button class="icon" id="btn-sync" title="Actualiser" aria-label="Actualiser" data-i18n-attr="title:sync_title;aria-label:sync_title">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>
+        </button>
+        <button class="icon" id="btn-settings" title="Réglages" aria-label="Réglages" data-i18n-attr="title:settings_title;aria-label:settings_title">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 11.5h11"/><circle cx="6" cy="4.5" r="1.7"/><circle cx="10" cy="11.5" r="1.7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <p class="headline" id="headline"></p>
+      <p class="sync" id="sync-meta"></p>
+    </div>
+
+    <form id="add-form" class="add" autocomplete="off" hidden>
+      <input id="add-number" placeholder="Numéro de suivi" spellcheck="false" aria-label="Numéro de suivi" required data-i18n-attr="placeholder:add_number;aria-label:add_number">
+      <input id="add-label" placeholder="Nom (facultatif)" aria-label="Nom du colis" data-i18n-attr="placeholder:add_label;aria-label:add_label">
+      <button type="submit" class="btn primary" data-i18n="add_submit">Suivre</button>
+    </form>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="active" aria-selected="true"><span data-i18n="tab_active">En cours</span> <span class="count" id="count-active"></span></button>
+      <button role="tab" data-tab="done" aria-selected="false"><span data-i18n="tab_done">Terminés</span> <span class="count" id="count-done"></span></button>
+    </nav>
+  </header>
+
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <section id="found" class="found" hidden>
+    <div class="found-head">
+      <strong id="found-title"></strong>
+      <button class="link" id="found-close" data-i18n="close">Fermer</button>
+    </div>
+    <ul id="found-list"></ul>
+  </section>
+
+  <main class="scroll">
+    <ul id="list" class="list"></ul>
+    <div id="empty" class="empty" hidden>
+      <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 52h56a12 12 0 0 0 0-24H50a12 12 0 0 1 0-24h54" fill="none" stroke="var(--line-2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="111" cy="4" r="4.5" fill="var(--signal)"/></svg>
+      <strong id="empty-title"></strong>
+      <p id="empty-text"></p>
+      <button class="btn" id="empty-action" hidden></button>
+    </div>
+  </main>
+
+  <template id="row">
+    <li class="pkg">
+      <button class="pkg-main" aria-expanded="false">
+        <span class="mono"></span>
+        <span class="pkg-body">
+          <span class="pkg-top">
+            <span class="pkg-name"></span>
+            <span class="pkg-date"></span>
+          </span>
+          <span class="chip-row"><span class="chip"></span><span class="eta" hidden></span><span class="where" hidden></span></span>
+          <span class="pkg-sub"></span>
+          <span class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </span>
+      </button>
+      <div class="pass" hidden>
+        <span class="pass-label"></span>
+        <code class="pass-code"></code>
+        <button class="link pass-copy" data-i18n="copy">Copier</button>
+        <button class="pass-qr-btn" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9.5 9.5h1.5v1.5H9.5zM12.5 9.5H14V11h-1.5zM11 11h1.5v1.5H11zM9.5 12.5h1.5V14H9.5zM12.5 12.5H14V14h-1.5z"/></svg>
+          <span></span>
+        </button>
+      </div>
+      <div class="pass-qr" hidden>
+        <a class="qr-frame" target="_blank" rel="noopener"><img alt="QR code"></a>
+        <span class="qr-hint"></span>
+      </div>
+      <div class="pkg-detail" hidden>
+        <ol class="legend" aria-hidden="true"><li data-i18n="legend_ready">Préparé</li><li data-i18n="legend_route">En route</li><li class="third" data-i18n="legend_delivery">Livraison</li><li data-i18n="legend_done">Livré</li></ol>
+        <ol class="timeline"></ol>
+        <ul class="legs" hidden></ul>
+        <div class="pkg-number">
+          <code></code>
+          <button class="link copy" data-i18n="copy">Copier</button>
+        </div>
+        <div class="fields">
+          <label>
+            <span data-i18n="field_name">Nom</span>
+            <input class="rename-input" maxlength="60">
+          </label>
+          <label>
+            <span data-i18n="field_carrier">Transporteur</span>
+            <select class="carrier-select"></select>
+          </label>
+        </div>
+        <div class="pkg-actions">
+          <a class="btn signal open" target="_blank" rel="noopener">
+            <span data-i18n="open_carrier">Suivre chez le transporteur</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>
+          </a>
+          <button class="btn archive"></button>
+          <button class="btn ghost danger remove" data-i18n="remove">Supprimer</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="../src/api.js"></script>
+  <script src="../src/i18n.js"></script>
+  <script src="../src/translate.js"></script>
+  <script src="../src/carriers.js"></script>
+  <script src="../src/codes.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

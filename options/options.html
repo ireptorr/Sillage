@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Sillage</title>
+  <link rel="stylesheet" href="../ui/brand.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <!-- Les textes viennent de src/i18n.js (data-i18n = texte, data-i18n-html = texte avec mise en forme). -->
+  <aside class="side">
+    <span class="wordmark">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--signal)"/><path d="M14 47h21a7.5 7.5 0 0 0 0-15h-6a7.5 7.5 0 0 1 0-15h13" fill="none" stroke="var(--signal-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="17" r="6" fill="var(--ink)"/></svg>
+      sillage
+    </span>
+    <p class="tagline" data-i18n="tagline"></p>
+    <nav>
+      <a href="#gmail"><span class="dot" id="nav-gmail"></span><span data-i18n="nav_gmail"></span></a>
+      <a href="#statuts"><span class="dot" id="nav-track"></span><span data-i18n="nav_track"></span></a>
+      <a href="#webmails"><span class="dot on"></span><span data-i18n="nav_webmails"></span></a>
+      <a href="#notifications"><span class="dot" id="nav-notify"></span><span data-i18n="nav_notify"></span></a>
+      <a href="#langue"><span class="dot on"></span><span data-i18n="nav_lang"></span></a>
+      <a href="#donnees"><span class="dot on"></span><span data-i18n="nav_data"></span></a>
+    </nav>
+    <p class="privacy" data-i18n="privacy"></p>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1 data-i18n="o_h1"></h1>
+      <p data-i18n="o_lead"></p>
+    </header>
+
+    <!-- GMAIL -->
+    <section id="gmail" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="g_h2"></h2>
+          <p data-i18n="g_p"></p>
+        </div>
+        <span class="pill" id="pill-gmail"></span>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="gmail-session">
+        <span class="track" aria-hidden="true"></span>
+        <span>
+          <strong data-i18n="g_auto"></strong>
+          <small data-i18n="g_auto_p"></small>
+        </span>
+      </label>
+
+      <details class="guide" id="advanced">
+        <summary>
+          <span>
+            <strong data-i18n="g_adv"></strong>
+            <small data-i18n="g_adv_p"></small>
+          </span>
+          <span class="state" id="gmail-state"></span>
+        </summary>
+
+        <div class="guide-body">
+          <ol class="steps">
+            <li>
+              <h3 data-i18n="g1_h"></h3>
+              <p data-i18n-html="g1_p"></p>
+              <a class="btn" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener"><span data-i18n="g1_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+              <p class="tip" data-i18n="g1_tip"></p>
+            </li>
+            <li>
+              <h3 data-i18n="g2_h"></h3>
+              <p data-i18n-html="g2_p"></p>
+              <a class="btn" href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener"><span data-i18n="g2_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </li>
+            <li>
+              <h3 data-i18n="g3_h"></h3>
+              <p data-i18n-html="g3_p"></p>
+              <ul class="sub">
+                <li data-i18n-html="g3_a"></li>
+                <li data-i18n-html="g3_b"></li>
+                <li data-i18n-html="g3_c"></li>
+                <li data-i18n-html="g3_d"></li>
+              </ul>
+              <a class="btn" href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener"><span data-i18n="g3_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </li>
+            <li>
+              <h3 data-i18n="g4_h"></h3>
+              <p data-i18n-html="g4_p"></p>
+              <a class="btn" href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener"><span data-i18n="g4_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </li>
+            <li>
+              <h3 data-i18n="g5_h"></h3>
+              <p data-i18n-html="g5_p"></p>
+              <div class="copyline"><code id="redirect-url"></code><button class="btn" id="copy-redirect" data-i18n="copy"></button></div>
+              <p data-i18n-html="g5_p2"></p>
+              <a class="btn" href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener"><span data-i18n="g5_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </li>
+            <li>
+              <h3 data-i18n="g6_h"></h3>
+              <p data-i18n-html="g6_p"></p>
+              <div class="field">
+                <input id="gmail-client" spellcheck="false" placeholder="123456789-xxxx.apps.googleusercontent.com" aria-label="Client ID">
+              </div>
+              <div class="field inline">
+                <label for="gmail-days" data-i18n="g6_days"></label>
+                <select id="gmail-days">
+                  <option value="7"></option>
+                  <option value="14"></option>
+                  <option value="30"></option>
+                  <option value="60"></option>
+                </select>
+              </div>
+              <div class="row">
+                <button class="btn signal" id="gmail-connect"></button>
+                <button class="btn" id="gmail-disconnect" data-i18n="g_disconnect" hidden></button>
+              </div>
+              <p class="tip" data-i18n-html="g6_tip"></p>
+            </li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- 17TRACK -->
+    <section id="statuts" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="t_h2"></h2>
+          <p data-i18n-html="t_p"></p>
+        </div>
+        <span class="pill" id="pill-track"></span>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="track-key" data-i18n="t_key"></label>
+          <input id="track-key" spellcheck="false" type="password" data-i18n-attr="placeholder:t_key_ph">
+          <small id="quota"></small>
+        </div>
+        <div class="field">
+          <label for="postal-code" data-i18n="t_postal"></label>
+          <input id="postal-code" inputmode="numeric" maxlength="10" data-i18n-attr="placeholder:t_postal_ph">
+          <small data-i18n="t_postal_hint"></small>
+        </div>
+      </div>
+      <div class="field" id="fwd-field">
+        <label for="fwd-name" data-i18n="t_fwd"></label>
+        <div class="fwd-import" id="fwd-import"></div>
+        <ul class="fwd-list" id="fwd-list"></ul>
+        <div class="fwd-add">
+          <input id="fwd-name" maxlength="40" spellcheck="false" data-i18n-attr="placeholder:t_fwd_name_ph">
+          <input id="fwd-postal" maxlength="10" spellcheck="false" data-i18n-attr="placeholder:t_fwd_postal_ph">
+          <button class="btn" id="fwd-add" data-i18n="t_fwd_add"></button>
+        </div>
+        <small data-i18n="t_fwd_hint"></small>
+      </div>
+      <div class="field inline">
+        <label for="refresh" data-i18n="t_refresh"></label>
+        <select id="refresh">
+          <option value="1"></option>
+          <option value="3"></option>
+          <option value="6"></option>
+          <option value="12"></option>
+        </select>
+      </div>
+
+      <details class="guide" id="guide-17">
+        <summary>
+          <span>
+            <strong data-i18n="t_guide"></strong>
+            <small data-i18n="t_guide_p"></small>
+          </span>
+        </summary>
+        <div class="guide-body">
+          <ol class="steps">
+            <li>
+              <h3 data-i18n="k1_h"></h3>
+              <p data-i18n-html="k1_p"></p>
+              <a class="btn" href="https://api.17track.net/" target="_blank" rel="noopener"><span data-i18n="k1_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+              <p class="tip warn" data-i18n-html="k1_tip"></p>
+            </li>
+            <li>
+              <h3 data-i18n="k2_h"></h3>
+              <p data-i18n="k2_p"></p>
+              <ul class="sub">
+                <li data-i18n-html="k2_a"></li>
+                <li data-i18n-html="k2_b"></li>
+                <li data-i18n-html="k2_c"></li>
+                <li data-i18n-html="k2_d"></li>
+              </ul>
+              <p data-i18n="k2_p2"></p>
+            </li>
+            <li>
+              <h3 data-i18n="k3_h"></h3>
+              <p data-i18n-html="k3_p"></p>
+              <a class="btn" href="https://admin.17track.net/api/settings" target="_blank" rel="noopener"><span data-i18n="k3_btn"></span><svg viewBox="0 0 16 16"><path d="M6 3h7v7M13 3 4 12"/></svg></a>
+            </li>
+            <li>
+              <h3 data-i18n="k4_h"></h3>
+              <p data-i18n-html="k4_p"></p>
+            </li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- AUTRES WEBMAILS -->
+    <section id="webmails" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="w_h2"></h2>
+          <p><span data-i18n="w_p1"></span> <span class="kbd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V3a1 1 0 0 1 1-1h2M11 2h2a1 1 0 0 1 1 1v2M14 11v2a1 1 0 0 1-1 1h-2M5 14H3a1 1 0 0 1-1-1v-2M4.5 8h7"/></svg></span> <span data-i18n="w_p2"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUE -->
+    <section id="notifications" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="nt_h2"></h2>
+          <p data-i18n="nt_p"></p>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="notify">
+        <span class="track" aria-hidden="true"></span>
+        <span><strong data-i18n="nt_label"></strong></span>
+      </label>
+    </section>
+
+    <section id="langue" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="l_h2"></h2>
+          <p data-i18n="l_p"></p>
+        </div>
+      </div>
+      <select id="language" aria-label="Langue / Language">
+        <option value="auto" data-i18n="l_auto"></option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </section>
+
+    <!-- DONNÉES -->
+    <section id="donnees" class="card">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="d_h2"></h2>
+          <p data-i18n="d_p"></p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="export" data-i18n="d_export"></button>
+        <button class="btn danger" id="reset" data-i18n="d_reset"></button>
+      </div>
+    </section>
+  </main>
+
+  <p class="toast" id="saved" role="status" aria-live="polite"></p>
+
+  <script src="../src/api.js"></script>
+  <script src="../src/i18n.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="../src/forwarders.js"></script>
+  <script src="../src/gmail.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
